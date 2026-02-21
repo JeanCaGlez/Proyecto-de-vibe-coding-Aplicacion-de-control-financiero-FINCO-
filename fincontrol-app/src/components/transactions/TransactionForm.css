@@ -1,0 +1,93 @@
+.transaction-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+}
+
+/* ── Type Toggle ── */
+.transaction-form__type-toggle {
+    display: flex;
+    background: var(--color-gray-100);
+    border-radius: var(--radius-md);
+    padding: 3px;
+}
+
+.type-toggle__btn {
+    flex: 1;
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-sm);
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    color: var(--text-secondary);
+    transition: all var(--transition-fast);
+}
+
+.type-toggle__btn--active-expense {
+    background: var(--color-danger);
+    color: white;
+    box-shadow: var(--shadow-sm);
+}
+
+.type-toggle__btn--active-income {
+    background: var(--color-success);
+    color: white;
+    box-shadow: var(--shadow-sm);
+}
+
+/* ── Form Fields ── */
+.form-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+}
+
+.form-field__label {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-medium);
+    color: var(--text-secondary);
+}
+
+.form-field__input {
+    padding: var(--space-2) var(--space-3);
+    border: 1px solid var(--color-gray-200);
+    border-radius: var(--radius-md);
+    font-size: var(--font-size-sm);
+    color: var(--text-primary);
+    background: white;
+    transition: border-color var(--transition-fast);
+}
+
+.form-field__input:focus {
+    border-color: var(--color-primary-400);
+    box-shadow: 0 0 0 3px var(--color-primary-50);
+}
+
+.form-field__input--lg {
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-bold);
+    text-align: center;
+    padding: var(--space-4);
+}
+
+.form-field__input--error {
+    border-color: var(--color-danger);
+}
+
+.form-field__error {
+    font-size: var(--font-size-xs);
+    color: var(--color-danger);
+}
+
+.form-field__textarea {
+    resize: vertical;
+    min-height: 60px;
+}
+
+/* ── Actions ── */
+.transaction-form__actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: var(--space-3);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--color-gray-100);
+}

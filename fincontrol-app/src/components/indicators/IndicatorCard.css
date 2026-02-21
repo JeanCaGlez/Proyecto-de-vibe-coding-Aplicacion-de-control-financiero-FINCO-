@@ -1,0 +1,135 @@
+.indicator-card {
+    background: var(--surface-card);
+    border: 1px solid var(--color-gray-100);
+    border-radius: var(--radius-xl);
+    padding: var(--space-5);
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    transition: all var(--transition-fast);
+    animation: fadeIn var(--transition-base) ease;
+    position: relative;
+    overflow: hidden;
+}
+
+.indicator-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+}
+
+.indicator-card--healthy::before {
+    background: var(--color-success);
+}
+
+.indicator-card--warning::before {
+    background: var(--color-warning);
+}
+
+.indicator-card--danger::before {
+    background: var(--color-danger);
+}
+
+.indicator-card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+}
+
+.indicator-card__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.indicator-card__title-row {
+    display: flex;
+    align-items: center;
+    gap: var(--space-2);
+}
+
+.indicator-card__name {
+    font-size: var(--font-size-sm);
+    font-weight: var(--font-weight-semibold);
+    color: var(--text-primary);
+}
+
+.indicator-card__config-btn {
+    width: 24px;
+    height: 24px;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-tertiary);
+    transition: all var(--transition-fast);
+    opacity: 0;
+}
+
+.indicator-card:hover .indicator-card__config-btn {
+    opacity: 1;
+}
+
+.indicator-card__config-btn:hover {
+    background: var(--color-gray-100);
+    color: var(--text-primary);
+}
+
+.indicator-card__status {
+    padding: 2px var(--space-2);
+    border-radius: var(--radius-full);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
+    white-space: nowrap;
+}
+
+.indicator-card__value {
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-tight);
+}
+
+/* ── Progress bar ── */
+.indicator-card__progress-track {
+    height: 6px;
+    background: var(--color-gray-100);
+    border-radius: var(--radius-full);
+    overflow: hidden;
+}
+
+.indicator-card__progress-fill {
+    height: 100%;
+    border-radius: var(--radius-full);
+    transition: width 0.6s ease;
+}
+
+.indicator-card__description {
+    font-size: var(--font-size-xs);
+    color: var(--text-secondary);
+    line-height: var(--line-height-normal);
+}
+
+.indicator-card__thresholds {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    font-size: 10px;
+    color: var(--text-tertiary);
+}
+
+.indicator-card__formula {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.indicator-card__note {
+    font-size: var(--font-size-xs);
+    color: var(--text-secondary);
+    background: var(--color-gray-50);
+    padding: var(--space-1) var(--space-2);
+    border-radius: var(--radius-sm);
+}

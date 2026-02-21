@@ -1,0 +1,126 @@
+.sidebar {
+    width: var(--sidebar-width);
+    height: 100vh;
+    background: var(--surface-sidebar);
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-4) 0;
+    transition: width var(--transition-base);
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 100;
+    overflow-x: hidden;
+}
+
+.sidebar--collapsed {
+    width: var(--sidebar-collapsed-width);
+}
+
+/* ── Logo ── */
+.sidebar__logo {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: 0 var(--space-5);
+    margin-bottom: var(--space-8);
+    position: relative;
+}
+
+.sidebar__logo-icon {
+    width: 36px;
+    height: 36px;
+    background: linear-gradient(135deg, var(--color-primary-500), var(--color-primary-400));
+    border-radius: var(--radius-md);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    flex-shrink: 0;
+}
+
+.sidebar__logo-text {
+    font-size: var(--font-size-lg);
+    font-weight: var(--font-weight-bold);
+    color: var(--text-inverse);
+    white-space: nowrap;
+}
+
+.sidebar__toggle {
+    position: absolute;
+    right: -12px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 24px;
+    height: 24px;
+    background: var(--color-primary-600);
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    transition: background var(--transition-fast);
+    opacity: 0;
+}
+
+.sidebar:hover .sidebar__toggle {
+    opacity: 1;
+}
+
+.sidebar__toggle:hover {
+    background: var(--color-primary-500);
+}
+
+.sidebar--collapsed .sidebar__toggle {
+    right: calc(50% - 12px);
+}
+
+/* ── Navigation ── */
+.sidebar__nav {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    padding: 0 var(--space-3);
+}
+
+.sidebar__link {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-3);
+    border-radius: var(--radius-md);
+    color: var(--text-sidebar);
+    font-size: var(--font-size-base);
+    font-weight: var(--font-weight-medium);
+    transition: all var(--transition-fast);
+    white-space: nowrap;
+    text-decoration: none;
+}
+
+.sidebar__link:hover {
+    background: var(--surface-sidebar-hover);
+    color: var(--text-sidebar-active);
+}
+
+.sidebar__link--active {
+    background: var(--surface-sidebar-active);
+    color: var(--text-sidebar-active);
+    box-shadow: 0 2px 8px rgba(79, 70, 229, 0.4);
+}
+
+.sidebar--collapsed .sidebar__link {
+    justify-content: center;
+    padding: var(--space-3);
+}
+
+.sidebar--collapsed .sidebar__link span {
+    display: none;
+}
+
+/* ── Footer ── */
+.sidebar__footer {
+    padding: 0 var(--space-3);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: var(--space-4);
+}
